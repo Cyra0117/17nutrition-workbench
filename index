@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>壹柒營養師的個人化營養計算工作台｜Personalized Nutrition Calculator</title>
+<style>
+:root{--bg:#f5f6f2;--card:#fff;--ink:#26332e;--muted:#718078;--line:#e2e8e2;--green:#39765d;--pale:#eaf2ec;--gold:#b88b4a;--shadow:0 8px 28px #26332e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:28px 20px 60px}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.eyebrow{color:var(--green);font-size:12px;font-weight:750;letter-spacing:.12em}.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:7px 0}.hero p{margin:8px 0;color:var(--muted);max-width:680px}.tag{background:var(--pale);color:var(--green);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 14px}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:10px;padding:9px 14px;white-space:nowrap}.tab.active{background:var(--green);border-color:var(--green);color:#fff}.view{display:none}.view.active{display:block}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}.card h2{font-size:17px;margin:0 0 14px}.card h3{font-size:14px;margin:0 0 8px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fbfcfa;color:var(--ink);padding:10px 11px;border-radius:9px;min-width:0}.field input:focus,.field select:focus{outline:2px solid #b9d4c4;border-color:var(--green)}.metric{background:#f6f8f5;border:1px solid #edf0eb;border-radius:12px;padding:13px;min-width:0}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:clamp(19px,2vw,25px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:3px 0}.metric em{font-style:normal;color:var(--muted);font-size:11px}.muted{color:var(--muted)}.note{font-size:12px;color:var(--muted);line-height:1.65}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px;font-size:13px}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.danger{color:#a34f48}.btn.small{padding:6px 9px;font-size:12px}.pill{font-size:11px;background:var(--pale);color:var(--green);border-radius:99px;padding:4px 8px}.bar{height:8px;background:#e9eee9;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-weight:650;font-size:11px}td:first-child,th:first-child{text-align:left}.tablewrap input{width:85px;padding:7px;border:1px solid var(--line);border-radius:7px;background:#fbfcfa;color:var(--ink)}.tablewrap input.name{width:140px}.empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}.mealrow{display:grid;grid-template-columns:1.3fr .7fr repeat(5,.8fr) auto;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.mealrow input{width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:7px;background:#fbfcfa}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26332e;color:white;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:11px}@media(max-width:720px){.shell{padding:20px 13px 45px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.hero{display:block}.tag{display:inline-block;margin-top:8px}.mealrow{min-width:760px}.card{padding:14px}}
+@media print{body{background:#fff}.tabs,.btn,.hero .tag{display:none!important}.view{display:block!important}.card{box-shadow:none;break-inside:avoid}.shell{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="hero"><div><div class="eyebrow">NUTRITION WORKSPACE · PERSONAL TOOL</div><h1>壹柒營養師的個人化營養計算工作台 <span style="display:block;font-size:13px;color:#8b9a91;font-weight:400;letter-spacing:.08em">Personalized Nutrition Calculator</span></h1><p>從個人需求、每日營養目標，到食材資料庫、配方設計與多日備餐換算。資料只儲存在目前使用者的瀏覽器中；網站不會集中收集或分享個人資料。首次開啟為空白工作區。</p></div><span class="tag">免登入・每人瀏覽器獨立保存</span></header><div class="muted" style="font-size:12px;margin:-10px 0 18px">Instagram　<a style="color:#718078" href="https://www.instagram.com/dietitian__17/" target="_blank">@dietitian__17</a></div>
+<nav class="tabs" aria-label="工作台功能">
+<button class="tab active" data-tab="profile">01 個人需求</button><button class="tab" data-tab="food">02 食材資料庫</button><button class="tab" data-tab="recipe">03 配方與備餐</button>
+</nav>
+
+<section class="view active" id="profile">
+<div class="card"><div class="between"><h2>個人基本資料</h2><span class="pill" id="savedBadge">資料已自動儲存</span></div>
+<div class="grid g4">
+<div class="field"><label>性別</label><select id="sex"><option value="female">女性</option><option value="male">男性</option></select></div>
+<div class="field"><label>年齡（歲）</label><input id="age" type="number" min="1"></div>
+<div class="field"><label>身高（cm）</label><input id="height" type="number" min="1" step=".1"></div>
+<div class="field"><label>體重（kg）</label><input id="weight" type="number" min="1" step=".1"></div>
+</div>
+<div class="grid g4" style="margin-top:14px">
+<div class="metric"><small>BMI</small><strong id="bmi">—</strong><em id="bmiStatus">正常範圍</em></div>
+<div class="metric"><small>BEE 基礎代謝率</small><strong id="bee">—</strong><em>kcal / day</em></div>
+<div class="metric"><small>IBW 理想體重（BMI 22）</small><strong id="ibw">—</strong><em>kg</em></div>
+<div class="metric"><small>理想體重範圍（BMI 18.5–23.9）</small><strong id="ibwRange">—</strong><em>kg</em></div>
+</div>
+<p class="note">BEE 使用 Harris-Benedict 原始公式。女性：655.1 + 9.563W + 1.850H − 4.676A；男性：66.47 + 13.75W + 5.003H − 6.755A。W=體重、H=身高、A=年齡。</p></div>
+
+<div class="card"><h2>每日所需能量</h2><div class="grid g2">
+<div class="field"><label>活動因子</label><select id="activity"><option value="1.2">1.2｜久坐、活動量低</option><option value="1.3" selected>1.3｜輕度活動（自訂參考）</option><option value="1.375">1.375｜輕度運動</option><option value="1.5">1.5｜中度活動</option><option value="1.7">1.7｜高度活動</option><option value="1.9">1.9｜非常高活動量</option><option value="custom">自訂數值</option></select><input id="activityCustom" class="hidden" type="number" step=".01" value="1.3" style="margin-top:7px;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px"></div>
+<div class="field"><label>壓力因子</label><select id="stress"><option value="1">1.0｜無額外壓力調整</option><option value="1.1">1.1</option><option value="1.2">1.2</option><option value="1.3">1.3</option><option value="1.5">1.5</option><option value="custom">自訂數值</option></select><input id="stressCustom" class="hidden" type="number" step=".01" value="1" style="margin-top:7px;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px"></div>
+</div>
+<div class="grid g2" style="margin-top:13px">
+<div class="metric"><small>估算每日總能量（BEE × 活動因子 × 壓力因子）</small><strong id="tee">—</strong></div>
+<div class="field"><label>個人目標熱量（kcal / day）｜選填覆寫</label><input id="target" type="number" min="1" placeholder="留空則採用估算總能量"></div>
+</div><p class="note">活動因子及壓力因子為估算工具中的可調參數；臨床壓力因子應依病況與專業評估設定，不建議一般使用者任意套用。</p></div>
+
+<div class="card"><h2>三大營養素與三餐分配</h2><div class="grid g3">
+<div class="field"><label>醣類比例（%）</label><input id="carbPct" type="number" min="0" max="100"></div><div class="field"><label>脂肪比例（%）</label><input id="fatPct" type="number" min="0" max="100"></div><div class="field"><label>蛋白質比例（%）</label><input id="proteinPct" type="number" min="0" max="100"></div></div>
+<div class="between" style="margin:12px 0 6px"><span class="muted" style="font-size:12px">比例合計</span><b id="pctSum">100%</b></div><div class="bar"><span id="macroBar" style="width:100%"></span></div><p class="note" id="pctWarning">比例合計 100%。</p>
+<div class="grid g3" style="margin-top:12px"><div class="metric"><small>醣類</small><strong id="carbG">—</strong><em id="carbK">—</em></div><div class="metric"><small>脂肪</small><strong id="fatG">—</strong><em id="fatK">—</em></div><div class="metric"><small>蛋白質</small><strong id="proteinG">—</strong><em id="proteinK">—</em></div></div>
+<h3 style="margin-top:17px">三餐熱量分配（%）</h3><div class="grid g3"><div class="field"><label>早餐</label><input id="breakfastPct" type="number" min="0" max="100"></div><div class="field"><label>午餐</label><input id="lunchPct" type="number" min="0" max="100"></div><div class="field"><label>晚餐</label><input id="dinnerPct" type="number" min="0" max="100"></div></div><p class="note" id="mealTargets"></p></div>
+<div class="row"><button class="btn primary" id="saveProfile">儲存個人設定</button><button class="btn" id="resetProfile">清空個人設定</button></div>
+</section>
+
+<section class="view" id="food">
+<div class="card"><div class="between"><div><h2>食材資料庫</h2><p class="note">建立常用食材的每 100 g 營養資料，之後可直接加入配方。</p></div><button class="btn primary" id="addFood">＋ 新增食材</button></div>
+<div class="tablewrap"><table><thead><tr><th>食材名稱</th><th>熱量 kcal</th><th>醣類 g</th><th>脂肪 g</th><th>蛋白質 g</th><th>膳食纖維 g</th><th>操作</th></tr></thead><tbody id="foodBody"></tbody></table></div><div id="foodEmpty" class="empty hidden">資料庫目前沒有食材，請新增一筆。</div>
+<p class="note">請依產品包裝標示輸入每 100 g 數值；若標示以每份呈現，先換算成每 100 g。資料會自動儲存在此瀏覽器。</p></div>
+<div class="card"><h2>資料管理</h2><div class="row"><button class="btn" id="exportFoods">匯出食材資料 CSV</button><label class="btn" for="importFoods" style="cursor:pointer">匯入食材 CSV</label><input id="importFoods" class="hidden" type="file" accept=".csv,text/csv"></div><p class="note">匯出可作為備份；匯入時會以檔案內食材取代目前資料庫。建議保留備份。</p></div>
+</section>
+
+<section class="view" id="recipe">
+<div class="card"><div class="between"><div><h2>配方設計</h2><p class="note">從食材資料庫選取食材，輸入單日配方用量。</p></div><span class="pill" id="recipeCount">0 種食材</span></div>
+<div class="row" style="width:100%"><div class="field" style="flex:1;min-width:180px"><label>選擇資料庫食材</label><select id="foodSelect"><option value="">請選擇食材</option></select></div><div class="field" style="width:130px"><label>單日添加量（g）</label><input id="foodAmount" type="number" min="0" step=".1" value="10"></div><button class="btn primary" id="addToRecipe" style="align-self:end">加入配方</button></div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>食材</th><th>單日用量 g</th><th>熱量 kcal</th><th>醣類 g</th><th>脂肪 g</th><th>蛋白質 g</th><th>纖維 g</th><th>操作</th></tr></thead><tbody id="recipeBody"></tbody></table></div><div id="recipeEmpty" class="empty">尚未加入食材，請從資料庫選擇。</div>
+<div class="grid g3" style="margin-top:12px"><div class="metric"><small>單日配方總重量</small><strong id="rWeight">0 g</strong></div><div class="metric"><small>單日總熱量</small><strong id="rKcal">0 kcal</strong></div><div class="metric"><small>單日蛋白質</small><strong id="rProtein">0 g</strong></div></div>
+<div class="grid g3" style="margin-top:9px"><div class="metric"><small>醣類</small><strong id="rCarb">0 g</strong></div><div class="metric"><small>脂肪</small><strong id="rFat">0 g</strong></div><div class="metric"><small>膳食纖維</small><strong id="rFiber">0 g</strong></div></div></div>
+<div class="card"><div class="card"><h2>餐別營養目標比對 <span class="muted" style="font-size:11px;font-weight:400">Meal Target Comparison</span></h2><p class="note">依每日熱量及三大營養素比例，再乘上餐別熱量分配百分比，估算餐別目標。配方總量會比較目標差額，±5% 內視為符合。</p><div id="mealCompare" class="tablewrap"></div></div><h2>多日備餐換算</h2><div class="grid g2"><div class="field"><label>準備天數（可自行輸入）</label><input id="days" type="number" min="1" max="365" step="1" value="7"></div><div class="metric"><small>備餐總重量</small><strong id="batchWeight">0 g</strong><em id="batchDays">7 天份</em></div></div>
+<div class="grid g3" style="margin-top:10px"><div class="metric"><small>總熱量</small><strong id="batchKcal">0 kcal</strong></div><div class="metric"><small>總蛋白質</small><strong id="batchProtein">0 g</strong></div><div class="metric"><small>總膳食纖維</small><strong id="batchFiber">0 g</strong></div></div>
+<h3 style="margin-top:17px">採購／備料清單</h3><div class="tablewrap"><table><thead><tr><th>食材</th><th>每日用量</th><th>天數</th><th>需準備總量</th></tr></thead><tbody id="shoppingBody"></tbody></table></div>
+<div class="row" style="margin-top:12px"><button class="btn primary" id="exportRecipe">匯出備餐清單 CSV</button><button class="btn" id="printRecipe">列印配方／備餐清單</button></div>
+<p class="note">備餐總量以單日配方 × 天數換算。實際分裝時請考量秤量誤差、原料含水率、保存條件與產品標示期限；含堅果粉等易氧化原料，應密封避光並依原料建議冷藏或保存。</p></div>
+</section>
+<div class="footer">Nutrition Workspace · 計算結果為估算值，不能取代個別營養評估。</div>
+</div><div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),n=id=>Number($(id).value)||0,fmt=(v,d=1)=>Number(v||0).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+const KEY='nutrition-workbench-public-v1';
+let foods=[],recipe=[];
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function save(){let data={profile:Object.fromEntries(['sex','age','height','weight','activity','activityCustom','stress','stressCustom','target','carbPct','fatPct','proteinPct','breakfastPct','lunchPct','dinnerPct','recipeMeal'].map(id=>[id,$(id).value])),foods,recipe,days:$('days').value};localStorage.setItem(KEY,JSON.stringify(data));$('savedBadge').textContent='已儲存於此裝置'}
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d){Object.entries(d.profile||{}).forEach(([k,v])=>{if($(k))$(k).value=v});foods=Array.isArray(d.foods)?d.foods:[];recipe=Array.isArray(d.recipe)?d.recipe:[];$('days').value=d.days||7}else foods=[]}catch(e){foods=[]}}
+function factors(id,cid){return $(id).value==='custom'?n(cid):n(id)}
+function calcProfile(){
+let h=n('height'),w=n('weight'),a=n('age');if(!h||!w||!a)return;
+let bmi=w/(h/100)**2,bee=$('sex').value==='female'?655.1+9.563*w+1.850*h-4.676*a:66.47+13.75*w+5.003*h-6.755*a;
+$('bmi').textContent=fmt(bmi,1);$('bmiStatus').textContent=bmi<18.5?'低於參考範圍':bmi<24?'正常範圍':bmi<27?'過重範圍':'肥胖範圍';$('bee').textContent=fmt(bee);$('ibw').textContent=fmt(22*(h/100)**2);$('ibwRange').textContent=fmt(18.5*(h/100)**2)+'–'+fmt(23.9*(h/100)**2);
+let tee=bee*factors('activity','activityCustom')*factors('stress','stressCustom'),target=n('target')||tee;$('tee').textContent=fmt(tee)+' kcal';
+let c=n('carbPct'),f=n('fatPct'),p=n('proteinPct'),sum=c+f+p;$('pctSum').textContent=fmt(sum,1)+'%';$('macroBar').style.width=Math.min(sum,100)+'%';$('pctWarning').textContent=Math.abs(sum-100)<.01?'三大營養素比例合計 100%。':'提醒：比例合計 '+fmt(sum,1)+'%，請調整至 100%。';
+[['carb',c,4],['fat',f,9],['protein',p,4]].forEach(([key,pct,k])=>{$(key+'G').textContent=fmt(target*pct/100/k)+' g';$(key+'K').textContent=fmt(target*pct/100)+' kcal'});
+let b=n('breakfastPct'),l=n('lunchPct'),d=n('dinnerPct');$('mealTargets').innerHTML=`早餐 ${fmt(target*b/100,0)} kcal｜午餐 ${fmt(target*l/100,0)} kcal｜晚餐 ${fmt(target*d/100,0)} kcal。餐次合計 ${fmt(b+l+d,1)}%。<div class="tablewrap"><table><thead><tr><th>餐別</th><th>熱量 kcal</th><th>醣類 g</th><th>脂肪 g</th><th>蛋白質 g</th></tr></thead><tbody>${[['早餐',b],['午餐',l],['晚餐',d]].map(([m,x])=>`<tr><td>${m}</td><td>${fmt(target*x/100)}</td><td>${fmt(target*c/100/4*x/100)}</td><td>${fmt(target*f/100/9*x/100)}</td><td>${fmt(target*p/100/4*x/100)}</td></tr>`).join('')}</tbody></table></div>`;
+return {target,b};
+}
+function renderFoods(){let body=$('foodBody');body.innerHTML='';$('foodEmpty').classList.toggle('hidden',foods.length>0);foods.forEach(food=>{let tr=document.createElement('tr');[['name','text'],['kcal','number'],['carb','number'],['fat','number'],['protein','number'],['fiber','number']].forEach(([key,type])=>{let td=document.createElement('td'),input=document.createElement('input');input.type=type;input.value=food[key]??'';input.className=key==='name'?'name':'';input.setAttribute('aria-label',key);if(type==='number'){input.min=0;input.step='any'}input.addEventListener('input',()=>{food[key]=type==='number'?(input.value===''?'':Number(input.value)):input.value;renderRecipe();save()});td.append(input);tr.append(td)});let td=document.createElement('td'),del=document.createElement('button');del.className='btn small danger';del.textContent='刪除';del.onclick=()=>{foods=foods.filter(x=>x.id!==food.id);recipe=recipe.filter(x=>x.foodId!==food.id);renderFoods();renderRecipe();save()};td.append(del);tr.append(td);body.append(tr)});renderSelect()}
+function renderSelect(){let s=$('foodSelect'),old=s.value;s.innerHTML='<option value="">請選擇食材</option>';foods.forEach(f=>{let o=document.createElement('option');o.value=f.id;o.textContent=f.name||'未命名食材';s.append(o)});if(foods.some(f=>f.id===old))s.value=old}
+function addFood(){foods.push({id:crypto.randomUUID(),name:'新食材',kcal:0,carb:0,fat:0,protein:0,fiber:0});renderFoods();save()}
+function totals(){let t={weight:0,kcal:0,carb:0,fat:0,protein:0,fiber:0};recipe.forEach(r=>{let f=foods.find(x=>x.id===r.foodId);if(!f)return;let a=Number(r.amount)||0;t.weight+=a;['kcal','carb','fat','protein','fiber'].forEach(k=>t[k]+=(Number(f[k])||0)*a/100)});return t}
+function renderRecipe(){let body=$('recipeBody');body.innerHTML='';$('recipeEmpty').classList.toggle('hidden',recipe.length>0);$('recipeCount').textContent=recipe.length+' 種食材';recipe.forEach(r=>{let f=foods.find(x=>x.id===r.foodId);if(!f)return;let a=Number(r.amount)||0,tr=document.createElement('tr');let name=document.createElement('td');name.textContent=f.name;tr.append(name);let amount=document.createElement('td'),input=document.createElement('input');input.type='number';input.min='0';input.step='.1';input.value=r.amount;input.addEventListener('input',()=>{r.amount=input.value;renderRecipe();save()});amount.append(input);tr.append(amount);['kcal','carb','fat','protein','fiber'].forEach(k=>{let td=document.createElement('td');td.textContent=fmt((Number(f[k])||0)*a/100);tr.append(td)});let td=document.createElement('td'),del=document.createElement('button');del.className='btn small danger';del.textContent='移除';del.onclick=()=>{recipe=recipe.filter(x=>x.id!==r.id);renderRecipe();save()};td.append(del);tr.append(td);body.append(tr)});
+let t=totals();Object.entries({rWeight:[t.weight,' g'],rKcal:[t.kcal,' kcal'],rProtein:[t.protein,' g'],rCarb:[t.carb,' g'],rFat:[t.fat,' g'],rFiber:[t.fiber,' g']}).forEach(([id,[v,u]])=>$(id).textContent=fmt(v)+u);renderBatch()}
+function renderBatch(){let t=totals(),days=Math.max(1,Math.floor(n('days'))||1);$('batchDays').textContent=days+' 天份';[['batchWeight',t.weight,' g'],['batchKcal',t.kcal,' kcal'],['batchProtein',t.protein,' g'],['batchFiber',t.fiber,' g']].forEach(([id,v,u])=>$(id).textContent=fmt(v*days)+u);let body=$('shoppingBody');body.innerHTML='';recipe.forEach(r=>{let f=foods.find(x=>x.id===r.foodId);if(!f)return;let tr=document.createElement('tr');[f.name,fmt(Number(r.amount)||0)+' g',days+' 天',fmt((Number(r.amount)||0)*days)+' g'].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});save()}
+function csvDownload(filename,rows){let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+['sex','age','height','weight','activity','activityCustom','stress','stressCustom','target','carbPct','fatPct','proteinPct','breakfastPct','lunchPct','dinnerPct'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='activity')$('activityCustom').classList.toggle('hidden',$('activity').value!=='custom');if(id==='stress')$('stressCustom').classList.toggle('hidden',$('stress').value!=='custom');calcProfile();save()}));
+$('saveProfile').onclick=()=>{save();toast('個人設定已儲存')};
+$('resetProfile').onclick=()=>{if(confirm('確定清空此瀏覽器保存的工作區資料？此操作無法復原。')){localStorage.removeItem(KEY);location.reload()}};
+$('addFood').onclick=addFood;
+$('addToRecipe').onclick=()=>{let id=$('foodSelect').value,amount=n('foodAmount');if(!id||amount<=0){toast('請先選擇食材並輸入大於 0 的用量');return}let existing=recipe.find(r=>r.foodId===id);if(existing)existing.amount=Number(existing.amount)+amount;else recipe.push({id:crypto.randomUUID(),foodId:id,amount});renderRecipe();save();toast('已加入單日配方')};
+$('days').addEventListener('input',renderBatch);$('recipeMeal').addEventListener('change',renderMealCompare);
+$('exportFoods').onclick=()=>csvDownload('食材資料庫.csv',[['食材名稱','熱量kcal/100g','醣類g/100g','脂肪g/100g','蛋白質g/100g','膳食纖維g/100g'],...foods.map(f=>[f.name,f.kcal,f.carb,f.fat,f.protein,f.fiber])]);
+$('importFoods').onchange=async e=>{let file=e.target.files[0];if(!file)return;let text=await file.text();let rows=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).slice(1).map(line=>line.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)?.map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'))||[]);foods=rows.filter(r=>r[0]).map(r=>({id:crypto.randomUUID(),name:r[0],kcal:Number(r[1])||0,carb:Number(r[2])||0,fat:Number(r[3])||0,protein:Number(r[4])||0,fiber:Number(r[5])||0}));recipe=[];renderFoods();renderRecipe();save();toast('食材資料已匯入')};
+$('exportRecipe').onclick=()=>{let days=Math.max(1,Math.floor(n('days'))||1);csvDownload('多日備餐清單.csv',[['食材','每日用量(g)','備餐天數','總量(g)'],...recipe.map(r=>{let f=foods.find(x=>x.id===r.foodId);return[f?.name,r.amount,days,(Number(r.amount)||0)*days]})])};
+$('printRecipe').onclick=()=>window.print();
+load();renderFoods();renderRecipe();calcProfile();$('activityCustom').classList.toggle('hidden',$('activity').value!=='custom');$('stressCustom').classList.toggle('hidden',$('stress').value!=='custom');
+})();
+</script>
+</body></html>
